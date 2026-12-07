@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { addTransaction, getTransactions, deleteTransaction } from "./db.js";
 import { CATEGORIES } from "./categories.js";
 import { formatCents, parseAmount } from "./money.js";
+import Charts from "./Charts.jsx";
 
 // Fecha de hoy en hora local, formato AAAA-MM-DD
 function today() {
@@ -134,6 +135,7 @@ export default function App() {
         <button type="submit" className="primary">Guardar</button>
       </form>
 
+      <Charts items={items} />
       <section className="panel">
         <h2>Movimientos</h2>
         {items.length === 0 && <p className="muted">Aún no hay movimientos. Añade el primero arriba.</p>}

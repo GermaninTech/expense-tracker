@@ -144,3 +144,47 @@ input[type="text"], input:not([type]), input[type="date"], select {
   .summary { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; }
 }
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-head h2 { margin: 0; }
+
+.panel-head select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.chart { height: 240px; }
+
+.pie-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.legend { list-style: none; margin: 0; padding: 0; }
+
+.legend li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+
+@media (max-width: 480px) {
+  .pie-wrap { grid-template-columns: 1fr; }
+}
