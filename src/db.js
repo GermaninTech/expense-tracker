@@ -63,11 +63,13 @@ export async function deleteTransaction(id) {
 
 // Los usaremos más adelante para la copia de seguridad
 export async function replaceAll(transactions) {
+  // Valida todo primero: si algo está mal, no se borra nada
+  for (const { id, ...rest } of transactions) validate(rest);
+
   const db = await getDB();
   const tx = db.transaction(STORE, "readwrite");
   await tx.store.clear();
   for (const { id, ...rest } of transactions) {
-    validate(rest);
     await tx.store.add({ ...rest, createdAt: rest.createdAt ?? Date.now() });
   }
   await tx.done;

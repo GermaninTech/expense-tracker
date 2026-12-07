@@ -3,6 +3,7 @@ import { addTransaction, getTransactions, deleteTransaction } from "./db.js";
 import { CATEGORIES } from "./categories.js";
 import { formatCents, parseAmount } from "./money.js";
 import Charts from "./Charts.jsx";
+import DataTools from "./DataTools.jsx";
 
 // Fecha de hoy en hora local, formato AAAA-MM-DD
 function today() {
@@ -160,6 +161,7 @@ export default function App() {
           ))}
         </ul>
       </section>
+      <DataTools items={items} onRestored={load} />
     </main>
   );
 }
